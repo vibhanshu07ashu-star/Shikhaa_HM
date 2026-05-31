@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">Hostel Management System</div>
+    <nav>
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="students">Student Registration</button>
+      <button data-tab="rooms">Room Management</button>
+      <button data-tab="fees">Fee Management</button>
+      <button data-tab="complaints">Complaints</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="dashboard" class="tab active">
+      <h1>Welcome</h1>
+      <p>Use this portal to manage student registrations, room allocation, fees, and hostel complaints.</p>
+      <div class="cards">
+        <div class="card" id="card-students"><span>Students</span><strong>0</strong></div>
+        <div class="card" id="card-rooms"><span>Rooms</span><strong>0</strong></div>
+        <div class="card" id="card-fees"><span>Fees</span><strong>0</strong></div>
+        <div class="card" id="card-complaints"><span>Complaints</span><strong>0</strong></div>
+      </div>
+    </section>
+
+    <section id="students" class="tab">
+      <h2>Register New Student</h2>
+      <form id="student-form">
+        <div class="form-grid">
+          <label>Name<input type="text" id="student-name" required /></label>
+          <label>Email<input type="email" id="student-email" required /></label>
+          <label>Phone<input type="text" id="student-phone" required /></label>
+          <label>Course<input type="text" id="student-course" required /></label>
+          <label>Room (optional)
+            <select id="student-room">
+              <option value="">Select available room</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="primary">Register Student</button>
+      </form>
+
+      <div class="table-card">
+        <h3>Registered Students</h3>
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>Room</th><th>Registered At</th></tr></thead>
+          <tbody id="students-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rooms" class="tab">
+      <h2>Room Management</h2>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>ID</th><th>Room</th><th>Type</th><th>Status</th></tr></thead>
+          <tbody id="rooms-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="fees" class="tab">
+      <h2>Fee Management</h2>
+      <form id="fee-form" class="grid-form">
+        <label>Student<select id="fee-student"></select></label>
+        <label>Amount<input type="number" id="fee-amount" required step="0.01" /></label>
+        <label>Due Date<input type="date" id="fee-due-date" required /></label>
+        <button type="submit" class="primary">Create Fee Record</button>
+      </form>
+
+      <div class="table-card">
+        <table>
+          <thead><tr><th>ID</th><th>Student</th><th>Amount</th><th>Status</th><th>Due Date</th><th>Action</th></tr></thead>
+          <tbody id="fees-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="complaints" class="tab">
+      <h2>Student Complaints</h2>
+      <form id="complaint-form" class="grid-form">
+        <label>Student<select id="complaint-student"></select></label>
+        <label>Subject<input type="text" id="complaint-subject" required /></label>
+        <label>Description<textarea id="complaint-description" rows="4" required></textarea></label>
+        <button type="submit" class="primary">Submit Complaint</button>
+      </form>
+
+      <div class="table-card">
+        <table>
+          <thead><tr><th>ID</th><th>Student</th><th>Subject</th><th>Description</th><th>Status</th></tr></thead>
+          <tbody id="complaints-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
