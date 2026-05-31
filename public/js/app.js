@@ -166,4 +166,22 @@ async function refreshAll() {
   await Promise.all([loadStudents(), loadRooms(), loadFees(), loadComplaints()]);
 }
 
-window.addEventListener('load', refreshAll);
+// Display user info and setup logout
+function setupUserInfo() {
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const userNameElement = document.getElementById('user-name');
+  const logoutBtn = document.getElementById('logout-btn');
+
+  if (user.name) {
+    userNameElement.textContent = `Welcome, ${user.name}`;
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', logout);
+  }
+}
+
+window.addEventListener('load', () => {
+  setupUserInfo();
+  refreshAll();
+});

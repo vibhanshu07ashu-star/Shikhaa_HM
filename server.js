@@ -1,12 +1,16 @@
 const express = require('express');
 const path = require('path');
 const { initDatabase, getDb } = require('./db');
+const { router: authRouter } = require('./routes/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Import auth routes
+app.use('/api/auth', authRouter);
 
 initDatabase()
   .then(() => console.log('Database initialized.'))
